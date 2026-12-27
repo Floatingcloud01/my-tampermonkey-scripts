@@ -921,16 +921,22 @@ ${iconCss}
   let railTimer = 0;         // 定时器句柄（rAF 的保活兜底，见下面 ensureRailLoop）
   let railLastError = '';    // 循环里最后一次异常，供 __bbhrRail() 自检
 
+  /* 播单 / 稍后再看页（/list/...）保留原生右侧播放列表、播放器尺寸与 UP主卡片，不做隐藏右栏/放大/挪卡处理 */
+  function isListPage() {
+    return location.pathname.indexOf('/list/') === 0 || location.pathname === '/list';
+  }
+
   function apply() {
     const root = document.documentElement;
     if (!root) return false;               // document-start 时可能还没 html 节点
 
-    root.classList.toggle('bbhr-on', on);
-    root.classList.toggle('bbhr-grow', on && grow);
+    const inList = isListPage();
+    root.classList.toggle('bbhr-on', on && !inList);
+    root.classList.toggle('bbhr-grow', on && grow && !inList);
     root.classList.toggle('bbhr-thick', thick);
     root.classList.toggle('bbhr-rail', rail);
     root.classList.toggle('bbhr-nobanner', noBanner);
-    root.classList.toggle('bbhr-upcard', upCard);
+    root.classList.toggle('bbhr-upcard', upCard && !inList);
 
     let style = document.getElementById(STYLE_ID);
     if (!style) {
@@ -1183,7 +1189,7 @@ ${iconCss}
   /* 把卡片摆到视频上方右上角（右边缘对齐视频右边框），并让左侧标题区留出右边距。
      由于坐标系相对 .video-container-v1，页面滚动时差值不变、不会触发重复写入。 */
   function placeUpCard() {
-    if (!on || !upCard) return;
+    if (!on || !upCard || isListPage()) return;
     const container = document.querySelector('#mirror-vdcon, .video-container-v1');
     const card = upCardEl();
     const player = document.querySelector('#bilibili-player') || document.querySelector('#playerWrap');
@@ -1258,7 +1264,7 @@ ${iconCss}
   }
 
   function ensureUpCard() {
-    if (!on || !upCard) {
+    if (!on || !upCard || isListPage()) {
       if (upCardStyled) resetUpCard();
       return;
     }
@@ -1986,8 +1992,10 @@ ${iconCss}
     ui.rows.nobanner.classList.toggle('on', noBanner);
     ui.rows.upcard.classList.toggle('on', upCard);
     ui.rows.cmttag.classList.toggle('on', cmtTag);
-    ui.rows.grow.classList.toggle('dim', !on);
-    ui.rows.upcard.classList.toggle('dim', !on);
+    const inList = isListPage();
+    ui.rows.on.classList.toggle('dim', inList);
+    ui.rows.grow.classList.toggle('dim', !on || inList);
+    ui.rows.upcard.classList.toggle('dim', !on || inList);
     for (const def of UI_ROWS) {
       ui.rows[def.k].setAttribute('aria-checked', String(ui.rows[def.k].classList.contains('on')));
     }
