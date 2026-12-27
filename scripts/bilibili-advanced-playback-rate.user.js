@@ -13,6 +13,8 @@
 // @license         AGPL-3.0-or-later
 // @run-at          document-idle
 // @grant           none
+// @updateURL       https://raw.githubusercontent.com/Floatingcloud01/my-tampermonkey-scripts/main/scripts/bilibili-advanced-playback-rate.user.js
+// @downloadURL     https://raw.githubusercontent.com/Floatingcloud01/my-tampermonkey-scripts/main/scripts/bilibili-advanced-playback-rate.user.js
 // ==/UserScript==
 
 (() => {

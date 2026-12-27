@@ -8,6 +8,8 @@
 // @run-at       document-start
 // @grant        none
 // @license      MIT
+// @updateURL    https://raw.githubusercontent.com/Floatingcloud01/my-tampermonkey-scripts/main/scripts/bilibili-clean-player.user.js
+// @downloadURL  https://raw.githubusercontent.com/Floatingcloud01/my-tampermonkey-scripts/main/scripts/bilibili-clean-player.user.js
 // ==/UserScript==
 
 /* ================= 更新日志 =================
