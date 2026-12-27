@@ -334,11 +334,19 @@ v1.18.5 UP主信息卡常驻移至视频右上角：隐藏右侧推荐栏且开�
     /* ---- 9. 播放器左上角 UP主头像（鼠标进播放器显示，即使已关注）---- */
     /* ⚠️ 已关注时 B站 会把整段 follow 区（父 .bpx-player-top-left-follow
        乃至 .bpx-player-top-wrap）藏成 display:none，只拉内层 .bpx-player-follow
-       会被父级塌缩吃掉、出不来。所以父级也得一并 !important 拉出来。 */
+       会被父级塌缩吃掉、出不来。所以父级也得一并 !important 拉出来。
+       ⚠️ 必须用 inline-block / inline-flex + width:fit-content：
+       网页全屏下父级 .bpx-player-top-left 里同时有长视频标题，若写成 block / flex
+       会把 UP主胶囊背景阴影横向拉成和标题一样长。 */
     html.bbhr-hover-player .bpx-player-top-wrap { display: flex !important; opacity: 1 !important; }
-    html.bbhr-hover-player .bpx-player-top-left-follow { display: block !important; }
+    html.bbhr-hover-player .bpx-player-top-left-follow {
+      display: inline-block !important;
+      width: fit-content !important;
+      align-self: flex-start !important;
+    }
     html.bbhr-hover-player .bpx-player-top-left-follow .bpx-player-follow {
-      display: flex !important;
+      display: inline-flex !important;
+      width: fit-content !important;
       opacity: 1 !important;
     }
   `;
@@ -861,6 +869,12 @@ v1.18.5 UP主信息卡常驻移至视频右上角：隐藏右侧推荐栏且开�
 
        .recommended-swipe 这个类只在首页推荐流里有，不用再按路径判断。 */
     html.bbhr-nobanner .recommended-swipe {
+      display: none !important;
+    }
+
+    /* ---- 10. 网页全屏 / 全屏模式下隐藏悬浮设置按钮 ---- */
+    body.webscreen-fix ~ #bbhr-ui,
+    html:has(#bilibili-player.mode-webscreen, .bpx-player-container[data-screen="web"], .bpx-player-container[data-screen="full"], :fullscreen) #bbhr-ui {
       display: none !important;
     }
 ${iconCss}
