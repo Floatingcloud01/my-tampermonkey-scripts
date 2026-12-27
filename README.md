@@ -16,8 +16,8 @@
   - 改用轻量 `MutationObserver` + SPA 路由监听与 `storage` 跨标签同步，支持切集/切画质/菜单重建自动恢复，并限定播放器容器作用域。
   - 精确识别 Shadow DOM 评论区可编辑焦点，补全默认宽屏状态校验、多行字幕双击复制与可配置快捷键开关，移除已废弃的全局音量死代码。
 
-### 2. B站 · 隐藏右侧推荐栏 + 自定义进度条 (v1.18.5)
+### 2. B站 · 隐藏右侧推荐栏 + 自定义进度条 (v1.18.4)
 
-- **脚本文件**：[`bilibili-clean-player.user.js`](./bilibili-clean-player.user.js)
+- **脚本文件**：[`scripts/bilibili-clean-player.user.js`](./scripts/bilibili-clean-player.user.js)
 - **开源协议**：MIT
 - **主要功能**：隐藏播放页右侧推荐栏并自适应放大播放器、自定义进度条样式与悬停标记、操作栏竖排、隐藏首页轮播、UP 主信息卡常驻右上角、评论区「UP主」「层主」标签与楼中楼翻页回顶。
